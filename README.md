@@ -1,6 +1,6 @@
 # Screen
 
-![Example image processed by Screen](https://res.cloudinary.com/monospaced/image/upload/v1789307949/2018-04-20_15.28.26--cyan--3x2--mid.png)
+![Example image processed by Screen](https://res.cloudinary.com/monospaced/image/upload/2015-12-29_13.22.34--magenta--3x2--mid.png)
 
 Screen is Monospaced's brand image tool.
 

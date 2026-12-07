@@ -25,6 +25,7 @@ import {
   renderSetStack,
   renderSetSurface,
   renderSetSwitch,
+  renderSetText,
   SET_LIGHTSWITCH_STORAGE_KEY,
 } from "@monospaced/set-core";
 
@@ -41,81 +42,75 @@ function sidebar() {
     background: "panel",
     paddingBlock: "md",
     paddingInline: "md",
-    // Two columns: Color, Ratio, Resolution, Tone | Motion.
-    children: renderSetInline({
-      align: "start",
-      gap: "md",
-      nowrap: true,
-      children:
-        renderSetStack({
-          gap: "md",
-          children:
-            renderSetRadios({
-              id: "axis",
-              name: "axis",
-              legend: "Color",
-              size: "sm",
-              value: AXES[0].key,
-              radios: AXES.map(({ key, label }) => ({ label, value: key })),
-            }) +
-            renderSetRadios({
-              id: "ratio",
-              name: "ratio",
-              legend: "Ratio",
-              size: "sm",
-              value: "default",
-              radios: RATIOS.map(({ key, label }) => ({ label, value: key })),
-            }) +
-            renderSetRadios({
-              id: "resolution",
-              name: "resolution",
-              legend: "Resolution",
-              size: "sm",
-              value: "1280",
-              radios: [
-                { label: "480", value: "480" },
-                { label: "640", value: "640" },
-                { label: "960", value: "960" },
-                { label: "1280", value: "1280" },
-                { label: "1920", value: "1920" },
-                { label: "2560", value: "2560" },
-              ],
-            }) +
-            renderSetRadios({
-              id: "tone",
-              name: "tone",
-              legend: "Tone",
-              size: "sm",
-              value: "mid",
-              radios: [
-                { label: "Dark", value: "dark" },
-                { label: "Mid", value: "mid" },
-                { label: "Light", value: "light" },
-              ],
-            }),
-        }) +
-        renderSetFieldset({
-          id: "motion",
-          legend: "Motion",
-          children: `<div style="padding-block-start: var(--set-spacing-vertical-250)">${renderSetStack(
-            {
-              gap: "xs",
-              children:
-                renderSetSwitch({
-                  id: "scan",
-                  label: "Scan",
-                  size: "sm",
-                }) +
-                renderSetSwitch({
-                  id: "dissolve",
-                  label: "Load",
-                  size: "sm",
-                  checked: true, // on by default → entrance dissolve on app load
-                }),
-            },
-          )}</div>`,
-        }),
-    }),
+    // Three-column grid, filled row by row: Color | Tone | Motion, then
+    // Ratio | Resolution. The .controls grid (style.css) keeps the columns
+    // aligned across rows.
+    children: `<div class="controls">${
+      renderSetRadios({
+        id: "axis",
+        name: "axis",
+        legend: "Color",
+        size: "sm",
+        value: "magenta",
+        radios: AXES.map(({ key, label }) => ({ label, value: key })),
+      }) +
+      renderSetRadios({
+        id: "tone",
+        name: "tone",
+        legend: "Tone",
+        size: "sm",
+        value: "mid",
+        radios: [
+          { label: "Dark", value: "dark" },
+          { label: "Mid", value: "mid" },
+          { label: "Light", value: "light" },
+        ],
+      }) +
+      renderSetFieldset({
+        id: "motion",
+        legend: "Motion",
+        children: `<div style="padding-block-start: var(--set-spacing-vertical-250)">${renderSetStack(
+          {
+            gap: "xs",
+            children:
+              renderSetSwitch({
+                id: "scan",
+                label: "Scan",
+                size: "sm",
+              }) +
+              renderSetSwitch({
+                id: "dissolve",
+                label: "Load",
+                size: "sm",
+                checked: true, // on by default → entrance dissolve on app load
+              }),
+          },
+        )}</div>`,
+      }) +
+      renderSetRadios({
+        id: "ratio",
+        name: "ratio",
+        legend: "Ratio",
+        size: "sm",
+        value: "default",
+        radios: RATIOS.map(({ key, label }) => ({ label, value: key })),
+      }) +
+      renderSetRadios({
+        id: "resolution",
+        name: "resolution",
+        legend: "Resolution",
+        size: "sm",
+        value: "1280",
+        radios: [
+          { label: "480", value: "480" },
+          { label: "640", value: "640" },
+          { label: "960", value: "960" },
+          { label: "1280", value: "1280" },
+          { label: "1920", value: "1920" },
+          { label: "2560", value: "2560" },
+        ],
+      })
+    }</div>`,
   });
   return renderSetSidebar({
     id: "docs-sidebar",
@@ -196,7 +191,32 @@ function main() {
     children: renderSetBox({
       paddingBlock: "md",
       paddingInline: "none",
-      children: `<div id="stage"></div>`,
+      // Under the canvas: the output size (filled in by render() in main.js)
+      // and a line saying what the tool is.
+      children: renderSetStack({
+        gap: "sm",
+        children:
+          `<div id="stage"></div>` +
+          renderSetStack({
+            gap: "none",
+            children:
+              renderSetText({
+                as: "p",
+                id: "dims",
+                align: "center",
+                size: "sm",
+                tone: "muted",
+                children: "&nbsp;",
+              }) +
+              renderSetText({
+                as: "p",
+                align: "center",
+                size: "sm",
+                children:
+                  "Monospaced's brand image tool. Turns a photograph into a 2-level ordered-dither bitmap.",
+              }),
+          }),
+      }),
     }),
   });
 }
@@ -212,7 +232,6 @@ function footer() {
     gap: "sm",
     children:
       `<li>${renderSetLink({ size: "md", tone: "neutral", href: "https://github.com/monospaced/screen", label: "GitHub" })}</li>` +
-      `<li>${renderSetLink({ size: "md", tone: "neutral", href: "https://set.monospaced.com", label: "Set System" })}</li>` +
       `<li>${renderSetLink({ size: "md", tone: "neutral", href: "https://monospaced.com", label: "Monospaced" })}</li>`,
   });
   return (
@@ -248,7 +267,8 @@ export function renderApp() {
       themeBootstrap +
       renderSetSurface({
         children: renderSetPage({
-          stickyHeader: "always",
+          centerMain: true,
+          headerSticky: "always",
           headerBorder: "always",
           headerSize: "sm",
           header: header(),

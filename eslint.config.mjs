@@ -1,5 +1,5 @@
 import js from "@eslint/js";
-import setConfig from "@monospaced/set-config/eslint";
+import setRules from "@monospaced/set-config/eslint/rules";
 import globals from "globals";
 
 export default [
@@ -38,6 +38,11 @@ export default [
     },
   },
 
-  // Set preset (import/export sorting) layered on top.
-  ...setConfig,
+  // Set's own conventions (import/export sorting, the Baseline rule) layered
+  // on top. Baseline is off for the root config files, which run under Node.
+  ...setRules,
+  {
+    files: ["*.config.mjs"],
+    rules: { "baseline-js/use-baseline": "off" },
+  },
 ];

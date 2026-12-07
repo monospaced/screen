@@ -168,7 +168,7 @@ This is the chosen path.
 UMD, so a Node consumer could require it again if batch processing is ever needed).
 
 The front end is the **web tool** (`src/`, `pnpm dev`): treat an image in the browser —
-pick the colour axis, an aspect-ratio preset (auto, 4:5 … 3:1, or the fixed 1200×630 OG
+pick the colour axis, an aspect-ratio preset (auto, 4:5 … 4:1, or the fixed 1200×630 OG
 card), a resolution (480–2560 px wide; 1280 is the default) and a tone (dark, mid or light), drag the canvas to choose the
 crop, then download.
 
