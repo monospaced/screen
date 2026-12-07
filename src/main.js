@@ -42,7 +42,7 @@ const { screenCore, screenToneField, SCREEN_PAIRS, SCREEN_BAYER } = globalThis;
 const UPSCALE = 2,
   OG_W = 1200,
   OG_H = 630;
-let axis = "cyan",
+let axis = "magenta",
   tone = "mid",
   ratio = "default",
   resolution = "1280", // output longest edge in px: "480" | "640" | "960" | "1280" | "1920" | "2560"
@@ -348,6 +348,10 @@ function render() {
   const draggable = cropGeom && (cropGeom.slackX >= 1 || cropGeom.slackY >= 1);
   if (draggable) outCanvas.setAttribute("data-draggable", "");
   else outCanvas.removeAttribute("data-draggable");
+
+  // Output size readout under the canvas (the #dims line in ui.mjs).
+  document.getElementById("dims").textContent =
+    `${outCanvas.width} × ${outCanvas.height}`;
 
   fitCanvas();
   // The base frame changed, so any running motion is stale — restart it on the

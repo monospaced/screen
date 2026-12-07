@@ -25,6 +25,7 @@ import {
   renderSetStack,
   renderSetSurface,
   renderSetSwitch,
+  renderSetText,
   SET_LIGHTSWITCH_STORAGE_KEY,
 } from "@monospaced/set-core";
 
@@ -50,7 +51,7 @@ function sidebar() {
         name: "axis",
         legend: "Color",
         size: "sm",
-        value: AXES[0].key,
+        value: "magenta",
         radios: AXES.map(({ key, label }) => ({ label, value: key })),
       }) +
       renderSetRadios({
@@ -190,7 +191,32 @@ function main() {
     children: renderSetBox({
       paddingBlock: "md",
       paddingInline: "none",
-      children: `<div id="stage"></div>`,
+      // Under the canvas: the output size (filled in by render() in main.js)
+      // and a line saying what the tool is.
+      children: renderSetStack({
+        gap: "sm",
+        children:
+          `<div id="stage"></div>` +
+          renderSetStack({
+            gap: "none",
+            children:
+              renderSetText({
+                as: "p",
+                id: "dims",
+                align: "center",
+                size: "sm",
+                tone: "muted",
+                children: "&nbsp;",
+              }) +
+              renderSetText({
+                as: "p",
+                align: "center",
+                size: "sm",
+                children:
+                  "Monospaced's brand image tool. Turns a photograph into a 2-level ordered-dither bitmap.",
+              }),
+          }),
+      }),
     }),
   });
 }
@@ -241,6 +267,7 @@ export function renderApp() {
       themeBootstrap +
       renderSetSurface({
         children: renderSetPage({
+          centerMain: true,
           headerSticky: "always",
           headerBorder: "always",
           headerSize: "sm",
