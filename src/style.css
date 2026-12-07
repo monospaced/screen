@@ -16,6 +16,15 @@
     cursor: grabbing;
   }
 
+  /* Sidebar controls: three columns sharing Set's md gaps (Inline/Stack md). */
+  .controls {
+    align-items: start;
+    display: grid;
+    gap: var(--set-spacing-vertical-700) var(--set-spacing-horizontal-700);
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+  }
+
   input[type="file"] {
     display: none;
   }
