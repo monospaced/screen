@@ -211,9 +211,9 @@ function main() {
               renderSetText({
                 as: "p",
                 align: "center",
+                linkVisited: false,
                 size: "sm",
-                children:
-                  "Monospaced's brand image tool. Turns a photograph into a 2-level ordered-dither bitmap.",
+                children: `<a href="https://monospaced.com">Monospaced</a>'s brand image tool. Turns a photograph into a 2-level ordered-dither bitmap.`,
               }),
           }),
       }),
